@@ -16,26 +16,26 @@ export default function ConnectCTA() {
     useEffect(() => {
         if (!sectionRef.current) return;
 
-        gsap.fromTo(
-            sectionRef.current.children,
-            { opacity: 0, y: 40 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                stagger: 0.2,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 75%",
-                    toggleActions: "play none none reverse",
-                },
-            }
-        );
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                sectionRef.current!.children,
+                { opacity: 0, y: 40 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    stagger: 0.2,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 75%",
+                        toggleActions: "play none none reverse",
+                    },
+                }
+            );
+        }, sectionRef);
 
-        return () => {
-            ScrollTrigger.getAll().forEach((t) => t.kill());
-        };
+        return () => ctx.revert();
     }, []);
 
     return (

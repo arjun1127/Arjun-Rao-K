@@ -1,6 +1,6 @@
 "use client";
 
-import AetherFlowHero from "../components/about/landing-hero";
+import LandingHero from "../components/about/landing-hero";
 import AboutHero from "../components/about/AboutHero";
 import WhoIAm from "../components/about/WhoIAm";
 import Hobbies from "../components/about/Hobbies";
@@ -11,10 +11,10 @@ import SiteNav from "../components/shared/SiteNav";
 
 export default function About() {
     return (
-        <main className="w-full bg-[#030303]">
+        <main className="w-full overflow-x-clip bg-[#030303]">
             <SiteNav />
-            {/* ── Section 0: Landing Hero (particle canvas) ── */}
-            <AetherFlowHero />
+            {/* ── Section 0: Landing Hero (pixel flow field) ── */}
+            <LandingHero />
 
             {/* ── Section 1: Hero (dark) ── */}
             <AboutHero />

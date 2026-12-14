@@ -69,9 +69,9 @@ export default function JourneyTimeline() {
                         <SweepText
                             text={m.desc}
                             className="timeline-desc"
-                            initialColor="1b1b1bff"
+                            initialColor="rgba(27, 27, 27, 0.35)"
                             sweepColor="#5470EB"
-                            finalColor="#1b1b1bff"
+                            finalColor="#1b1b1b"
                             stagger={0.08}
                             sweepDuration={0.6}
                             returnDuration={0.8}

@@ -14,13 +14,9 @@ export default function SiteNav() {
     const pathname = usePathname();
     const navRef = useRef<HTMLElement>(null);
     const isMobile = useIsMobile();
-    const [menuOpen, setMenuOpen] = useState(false);
+    const [openForPath, setOpenForPath] = useState<string | null>(null);
+    const menuOpen = openForPath === pathname;
     const { lang, toggleLang } = useLang();
-
-    // Close menu on route change
-    useEffect(() => {
-        setMenuOpen(false);
-    }, [pathname]);
 
     useEffect(() => {
         const nav = navRef.current;
@@ -80,7 +76,7 @@ export default function SiteNav() {
             <ul className="site-nav-list site-nav-desktop">
                 {navKeys.map((key, i) => {
                     const href = navHrefs[i];
-                    const isActive = pathname === href;
+                    const isActive = pathname === href || (href === "/" && pathname === "/about");
                     return (
                         <li key={href}>
                             <Link
@@ -114,7 +110,8 @@ export default function SiteNav() {
                 type="button"
                 className="mobile-menu-btn"
                 aria-label="Toggle menu"
-                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-expanded={menuOpen}
+                onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
             >
                 <span className={`hamburger-line${menuOpen ? " open" : ""}`} />
                 <span className={`hamburger-line${menuOpen ? " open" : ""}`} />
@@ -125,13 +122,13 @@ export default function SiteNav() {
             <div className={`mobile-menu-panel${menuOpen ? " is-open" : ""}`}>
                 {navKeys.map((key, i) => {
                     const href = navHrefs[i];
-                    const isActive = pathname === href;
+                    const isActive = pathname === href || (href === "/" && pathname === "/about");
                     return (
                         <Link
                             key={href}
                             href={href}
                             className={`mobile-menu-link${isActive ? " mobile-menu-active" : ""}`}
-                            onClick={() => setMenuOpen(false)}
+                            onClick={() => setOpenForPath(null)}
                         >
                             {t(translations.nav[key], lang)}
                         </Link>

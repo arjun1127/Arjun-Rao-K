@@ -19,28 +19,28 @@ export default function FutureVision() {
     useEffect(() => {
         if (!sectionRef.current || !itemsRef.current) return;
 
-        const items = itemsRef.current.querySelectorAll(".future-item");
+        const ctx = gsap.context(() => {
+            const items = itemsRef.current!.querySelectorAll(".future-item");
 
-        gsap.fromTo(
-            items,
-            { opacity: 0, x: -40 },
-            {
-                opacity: 0.7,
-                x: 0,
-                duration: 0.8,
-                stagger: 0.2,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 70%",
-                    toggleActions: "play none none reverse",
-                },
-            }
-        );
+            gsap.fromTo(
+                items,
+                { opacity: 0, x: -40 },
+                {
+                    opacity: 0.7,
+                    x: 0,
+                    duration: 0.8,
+                    stagger: 0.2,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 70%",
+                        toggleActions: "play none none reverse",
+                    },
+                }
+            );
+        }, sectionRef);
 
-        return () => {
-            ScrollTrigger.getAll().forEach((t) => t.kill());
-        };
+        return () => ctx.revert();
     }, []);
 
     return (

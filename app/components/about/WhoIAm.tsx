@@ -101,41 +101,41 @@ export default function WhoIAm() {
     useEffect(() => {
         if (!sectionRef.current || !textRef.current || !canvasRef.current) return;
 
-        gsap.fromTo(
-            textRef.current,
-            { opacity: 0, x: -60 },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 1,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 75%",
-                    toggleActions: "play none none reverse",
-                },
-            }
-        );
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                textRef.current,
+                { opacity: 0, x: -60 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 75%",
+                        toggleActions: "play none none reverse",
+                    },
+                }
+            );
 
-        gsap.fromTo(
-            canvasRef.current,
-            { opacity: 0, x: 60 },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 1,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 75%",
-                    toggleActions: "play none none reverse",
-                },
-            }
-        );
+            gsap.fromTo(
+                canvasRef.current,
+                { opacity: 0, x: 60 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 75%",
+                        toggleActions: "play none none reverse",
+                    },
+                }
+            );
+        }, sectionRef);
 
-        return () => {
-            ScrollTrigger.getAll().forEach((t) => t.kill());
-        };
+        return () => ctx.revert();
     }, []);
 
     return (

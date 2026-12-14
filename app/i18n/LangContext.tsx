@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useSyncExternalStore, type ReactNode } from "react";
 import type { Lang } from "./translations";
 
 interface LangContextValue {
@@ -16,26 +16,40 @@ const LangContext = createContext<LangContextValue>({
 });
 
 const STORAGE_KEY = "portfolio-lang";
+const LANG_EVENT = "portfolio-lang-change";
+
+function subscribe(callback: () => void): () => void {
+    window.addEventListener("storage", callback);
+    window.addEventListener(LANG_EVENT, callback);
+    return () => {
+        window.removeEventListener("storage", callback);
+        window.removeEventListener(LANG_EVENT, callback);
+    };
+}
+
+function getSnapshot(): Lang {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored === "ja" || stored === "en") {
+            return stored;
+        }
+    } catch {
+        /* no storage */
+    }
+    return "en";
+}
+
+function getServerSnapshot(): Lang {
+    return "en";
+}
 
 export function LangProvider({ children }: { children: ReactNode }) {
-    const [lang, setLangState] = useState<Lang>("en");
-
-    // Hydrate from localStorage
-    useEffect(() => {
-        try {
-            const stored = localStorage.getItem(STORAGE_KEY);
-            if (stored === "ja" || stored === "en") {
-                setLangState(stored);
-            }
-        } catch {
-            /* SSR or no storage */
-        }
-    }, []);
+    const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
     const setLang = useCallback((next: Lang) => {
-        setLangState(next);
         try {
             localStorage.setItem(STORAGE_KEY, next);
+            window.dispatchEvent(new Event(LANG_EVENT));
         } catch {
             /* no storage */
         }
